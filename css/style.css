@@ -8153,3 +8153,360 @@ span:nth-child(3) {
   }
 
 }
+
+
+/* ==========================================================
+   TSUMUGI
+   SMARTPHONE COMPACT DESIGN
+   スマホ全体のサイズ最適化
+========================================================== */
+
+@media screen and (max-width: 768px) {
+
+  /* ========================================
+     1. 共通余白・見出し
+  ======================================== */
+
+  .section {
+    padding: 65px 18px;
+  }
+
+  .section-heading {
+    margin-bottom: 36px;
+  }
+
+  .section-heading__english {
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+  }
+
+  .section-heading__title {
+    font-size: clamp(2.2rem, 6vw, 2.6rem);
+    line-height: 1.55;
+  }
+
+  .section-heading__description {
+    margin-top: 15px;
+    font-size: 1.25rem;
+    line-height: 1.9;
+  }
+
+  .section-heading__line {
+    margin-top: 22px;
+  }
+
+
+  /* ========================================
+     2. ヘッダー
+  ======================================== */
+
+  .header,
+  .header.is-scrolled {
+    height: 72px;
+  }
+
+  .header__inner {
+    width: calc(100% - 32px);
+  }
+
+  .header__logo-text-custom strong {
+    font-size: 1.8rem;
+  }
+
+  .header__logo-text-custom small {
+    font-size: 1rem;
+  }
+
+
+  /* ========================================
+     3. トップ画像
+  ======================================== */
+
+  .hero {
+    height: 78svh;
+    min-height: 520px;
+    max-height: 700px;
+  }
+
+  .hero__content,
+  .hero__content--right {
+    padding-bottom: 85px;
+  }
+
+  .hero__english,
+  .hero-photo-en {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  .hero__title,
+  .hero-photo-title {
+    font-size: clamp(2.7rem, 7.5vw, 3.4rem);
+    line-height: 1.5;
+  }
+
+  .hero__description,
+  .hero-photo-description {
+    margin-top: 15px;
+    font-size: 1.25rem;
+    line-height: 1.9;
+  }
+
+  .hero-photo-content {
+    padding-bottom: 85px;
+  }
+
+  .hero-photo-coming {
+    min-width: 160px;
+    margin-top: 22px;
+    padding: 11px 20px;
+    font-size: 1rem;
+  }
+
+  .hero__dots {
+    bottom: 22px;
+  }
+
+
+  /* ========================================
+     4. ABOUT
+  ======================================== */
+
+  .about__layout {
+    gap: 35px;
+  }
+
+  .about__title {
+    font-size: 2.5rem;
+    line-height: 1.6;
+  }
+
+  .about__text {
+    margin-top: 22px;
+  }
+
+  .about__text p {
+    margin-bottom: 16px;
+    font-size: 1.3rem;
+    line-height: 1.95;
+    letter-spacing: 0.03em;
+  }
+
+  .about__features {
+    margin-top: 28px;
+    gap: 15px;
+  }
+
+  .about__features li {
+    gap: 16px;
+    padding-bottom: 18px;
+  }
+
+  .about__features strong {
+    font-size: 1.5rem;
+  }
+
+  .about__features p {
+    font-size: 1.25rem;
+  }
+
+
+  /* ========================================
+     5. 人気の振袖
+  ======================================== */
+
+  .popular__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    justify-items: center;
+  }
+
+  .popular__grid .product-card {
+    width: 100%;
+    max-width: 290px;
+  }
+
+  .popular__grid .product-card__image img {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .popular__grid .product-card__body,
+  .popular__grid .product-card__content {
+    padding: 20px;
+  }
+
+  .popular__grid .product-card__title {
+    font-size: 1.6rem;
+  }
+
+  .popular__grid .product-card__description {
+    font-size: 1.25rem;
+    line-height: 1.8;
+  }
+
+  .popular__grid .product-card__price strong {
+    font-size: 2rem;
+  }
+
+
+  /* ========================================
+     6. 振袖検索カテゴリー
+  ======================================== */
+
+  .find__layout {
+    gap: 32px;
+  }
+
+  .find__title {
+    font-size: 2.5rem;
+  }
+
+  .find__description {
+    margin: 20px 0 26px;
+    font-size: 1.3rem;
+    line-height: 1.9;
+  }
+
+  .find__filters {
+    padding: 24px 18px;
+  }
+
+  .find__filter + .find__filter {
+    margin-top: 28px;
+    padding-top: 26px;
+  }
+
+  .find__filter-title {
+    margin-bottom: 16px;
+    font-size: 1.15rem;
+  }
+
+  .find__tags {
+    gap: 8px;
+  }
+
+  .find__tags a {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 1.15rem;
+  }
+
+
+  /* ========================================
+     7. LINEお問い合わせ
+  ======================================== */
+
+  .contact-guide__card--elegant {
+    padding: 45px 20px;
+  }
+
+  .contact-guide__card--elegant
+  .contact-guide__english {
+    font-size: 1.15rem;
+  }
+
+  .contact-guide__card--elegant
+  .contact-guide__title {
+    font-size: 2rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-guide__card--elegant
+  .contact-guide__text {
+    margin-top: 20px;
+    font-size: 1.25rem;
+    line-height: 1.95;
+  }
+
+  .contact-guide__card--elegant
+  .contact-guide__details {
+    margin: 26px auto;
+    gap: 12px;
+  }
+
+  .contact-guide__card--elegant
+  .contact-guide__details li {
+    font-size: 1.2rem;
+  }
+
+  .contact-guide__elegant-button {
+    min-height: 52px;
+    padding: 12px 15px;
+    font-size: 1.2rem;
+  }
+
+  .contact-guide__bottom-text {
+    font-size: 1.05rem;
+  }
+
+
+  /* ========================================
+     8. その他の本文
+  ======================================== */
+
+  .concierge__text p,
+  .concierge__description p,
+  .line-cta__text,
+  .footer-visual__description {
+    font-size: 1.3rem;
+    line-height: 1.95;
+  }
+
+  .flow__text,
+  .faq__answer-inner p {
+    font-size: 1.25rem;
+    line-height: 1.9;
+  }
+
+  .line-cta__inner {
+    padding: 38px 18px;
+  }
+
+  .line-cta__title {
+    font-size: 2.4rem;
+  }
+
+  .image-banner {
+    padding: 0 18px 65px;
+  }
+
+  .footer-visual__inner,
+  .footer-visual__content {
+    min-height: 500px;
+  }
+
+  .footer-visual__title {
+    font-size: 2.7rem;
+  }
+
+}
+
+
+/* ==========================================
+   小さいスマホ 390px以下
+========================================== */
+
+@media screen and (max-width: 390px) {
+
+  .popular__grid .product-card {
+    max-width: 270px;
+  }
+
+  .hero__title,
+  .hero-photo-title {
+    font-size: 2.7rem;
+  }
+
+  .about__title,
+  .find__title {
+    font-size: 2.3rem;
+  }
+
+  .contact-guide__card--elegant
+  .contact-guide__title {
+    font-size: 1.85rem;
+  }
+
+}
