@@ -8025,3 +8025,131 @@ span:nth-child(3) {
   text-align: center;
   list-style-position: inside;
 }
+
+
+/* ==========================================================
+   TSUMUGI
+   RESPONSIVE ADJUSTMENT STEP07-10
+   トップページ・共通レイアウト
+========================================================== */
+
+/* スマホメニューのスクロール対応 */
+
+@media screen and (max-width: 1024px) {
+
+  .mobile-menu {
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mobile-menu nav {
+    flex-shrink: 0;
+  }
+
+}
+
+/* トップ画像4枚目 ご利用の流れ */
+
+@media screen and (max-width: 768px) {
+
+  .hero__slide--flow {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .hero__slide--flow .hero-flow {
+    min-height: 100%;
+    height: auto;
+
+    justify-content: center;
+
+    padding-top: 110px;
+    padding-bottom: 90px;
+  }
+
+  .hero-flow__steps {
+    margin-top: 25px;
+  }
+
+  .hero-flow__link {
+    margin-top: 25px;
+    flex-shrink: 0;
+  }
+
+}
+
+/* スマホの文字・ボタン調整 */
+
+@media screen and (max-width: 768px) {
+
+  .section-heading__title,
+  .about__title,
+  .concierge__title,
+  .find__title {
+    overflow-wrap: anywhere;
+  }
+
+  .hero__content {
+    max-width: 100%;
+  }
+
+  .hero__buttons,
+  .footer-visual__buttons {
+    max-width: 100%;
+  }
+
+  .hero__buttons .button,
+  .footer-visual__buttons .button {
+    max-width: 100%;
+  }
+
+  .about__image-label {
+    right: 0;
+  }
+
+}
+
+/* 小さいスマートフォン */
+
+@media screen and (max-width: 390px) {
+
+  .hero-flow__step span {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hero-flow__step p {
+    font-size: 1.05rem;
+  }
+
+  .hero-flow__description {
+    font-size: 1.15rem;
+  }
+
+  .section-heading__title {
+    font-size: 2.5rem;
+  }
+
+  .footer-visual__title {
+    font-size: 2.7rem;
+  }
+
+}
+
+/* スマホ下部の固定メニュー */
+
+@media screen and (max-width: 768px) {
+
+  .fixed-bottom-menu {
+    padding-bottom:
+      env(safe-area-inset-bottom, 0px);
+  }
+
+  .footer {
+    padding-bottom:
+      env(safe-area-inset-bottom, 0px);
+  }
+
+}
