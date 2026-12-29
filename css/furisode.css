@@ -1558,3 +1558,231 @@ overflow-y: auto;
 .furisode-card[data-product-id="2116"] .furisode-card__link:hover .furisode-card__image img {
   transform: scale(1.19);
 }
+
+
+/* ==========================================================
+   TSUMUGI
+   FURISODE RESPONSIVE ADJUSTMENT STEP01-06
+   振袖一覧ページ
+========================================================== */
+
+/* ==========================================
+   タブレット
+========================================== */
+
+@media screen and (min-width: 768px) and (max-width: 1050px) {
+
+  .furisode-catalog {
+    padding: 50px 22px 90px;
+  }
+
+  .furisode-catalog__inner {
+    grid-template-columns:
+      190px minmax(0, 1fr);
+
+    gap: 25px;
+  }
+
+  .furisode-filter {
+    padding: 22px 15px;
+  }
+
+  .furisode-product-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 35px 16px;
+  }
+
+  .furisode-card__prices
+  .furisode-card__price strong {
+    font-size: 19px;
+  }
+
+}
+
+/* ==========================================
+   スマートフォン検索フィルター
+========================================== */
+
+@media screen and (max-width: 767px) {
+
+  .furisode-page .furisode-catalog {
+    padding: 32px 15px 100px;
+  }
+
+  .furisode-page .furisode-catalog__inner {
+    display: block;
+    width: 100%;
+  }
+
+  .furisode-page .furisode-filter {
+    position: static;
+    top: auto;
+
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+
+    overflow: visible;
+
+    margin-bottom: 32px;
+    padding: 22px 15px;
+  }
+
+  .furisode-page .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .furisode-page .filter-button {
+    max-width: 100%;
+    min-height: 36px;
+
+    padding: 8px 10px;
+
+    font-size: 10px;
+
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .furisode-page .filter-purpose__description {
+    font-size: 11px;
+  }
+
+  .furisode-page .filter-purpose__note {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  /* PC用の丸型LINEボタンを非表示 */
+  .furisode-page .fixed-line-button {
+    display: none;
+  }
+
+}
+
+/* ==========================================
+   スマートフォン商品カード
+========================================== */
+
+@media screen and (max-width: 767px) {
+
+  .furisode-page .furisode-results {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .furisode-page .furisode-product-grid {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 28px 11px;
+  }
+
+  .furisode-page .furisode-card {
+    min-width: 0;
+  }
+
+  .furisode-page .furisode-card__image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+
+  .furisode-page .furisode-card__content {
+    min-width: 0;
+    padding: 12px 1px 0;
+  }
+
+  .furisode-page .furisode-card__number {
+    font-size: 10px;
+  }
+
+  .furisode-page .furisode-card__title {
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  .furisode-page .furisode-card__tags {
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .furisode-page .furisode-card__tags span {
+    max-width: 100%;
+
+    padding: 4px 5px;
+
+    font-size: 9px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+  }
+
+  .furisode-page .furisode-card__prices {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .furisode-page .furisode-card__prices
+  .furisode-card__price {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .furisode-page .furisode-card__prices
+  .furisode-card__price strong {
+    display: inline-block;
+
+    font-size: clamp(15px, 4.2vw, 19px);
+
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .furisode-page .furisode-card__more {
+    font-size: 10px;
+  }
+
+}
+
+/* ==========================================
+   小さいスマートフォン
+========================================== */
+
+@media screen and (max-width: 390px) {
+
+  .furisode-page .furisode-catalog {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .furisode-page .furisode-filter {
+    padding: 18px 12px;
+  }
+
+  .furisode-page .furisode-product-grid {
+    gap: 25px 8px;
+  }
+
+  .furisode-page .furisode-card__title {
+    font-size: 11px;
+  }
+
+  .furisode-page .furisode-card__prices
+  .furisode-card__price strong {
+    font-size: 15px;
+  }
+
+  .furisode-page .furisode-card__tags span {
+    font-size: 8px;
+  }
+
+}
