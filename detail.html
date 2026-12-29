@@ -1,0 +1,1594 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>振袖詳細 | TSUMUGI 紬</title>
+
+  <meta
+    name="description"
+    content="TSUMUGI（紬）の振袖商品詳細。振袖の写真・特徴・レンタル料金をご案内いたします。"
+  >
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- 共通CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- 振袖CSS -->
+  <link rel="stylesheet" href="css/furisode.css">
+
+  <!-- =====================================================
+       商品詳細専用CSS
+       既存CSSを変更しないようdetailで統一
+  ====================================================== -->
+  
+  <style>
+
+    .detail-page [hidden] {
+  display: none !important;
+}
+
+    .detail-page {
+      --detail-brown: #79654f;
+      --detail-border: #ded7cd;
+      --detail-text: #352e29;
+      --detail-muted: #81776d;
+      --detail-bg: #faf8f5;
+
+      color: var(--detail-text);
+      background: var(--detail-bg);
+    }
+
+    .detail-page main {
+      padding-top: 110px;
+    }
+
+    /* 商品ページの全体幅 */
+
+    .detail-container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* パンくず */
+
+    .detail-breadcrumb {
+      padding: 24px 0 35px;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: var(--detail-muted);
+    }
+
+    .detail-breadcrumb a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .detail-breadcrumb a:hover {
+      color: var(--detail-brown);
+    }
+
+    /* ローディング・エラー */
+
+    .detail-status {
+      padding: 90px 20px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .detail-status a {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--detail-brown);
+    }
+
+    /* メイン2カラム */
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1.05fr)
+        minmax(0, 0.95fr);
+
+      gap: clamp(30px, 6vw, 85px);
+      align-items: start;
+    }
+
+    /* =========================================
+       写真ギャラリー
+    ========================================== */
+
+    .detail-gallery {
+      min-width: 0;
+    }
+
+    .detail-main-image {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #eeeae4;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-main-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .detail-image-placeholder {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px;
+      letter-spacing: 0.15em;
+      color: #9b9288;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* サムネイル */
+
+    .detail-thumbnails {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .detail-thumbnail {
+      display: block;
+      padding: 0;
+      border: 1px solid var(--detail-border);
+      background: #eeeae4;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.7;
+      transition:
+        opacity 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .detail-thumbnail img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-thumbnail:hover,
+    .detail-thumbnail.is-active {
+      opacity: 1;
+      border: 2px solid var(--detail-brown);
+    }
+
+    .detail-image-note {
+      margin: 12px 0 0;
+      color: var(--detail-muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    /* =========================================
+       商品情報
+    ========================================== */
+
+    .detail-information {
+      min-width: 0;
+    }
+
+    .detail-eyebrow {
+      font-family: "Cormorant Garamond", serif;
+      color: var(--detail-brown);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      margin: 0 0 12px;
+    }
+
+    .detail-number {
+      margin: 0 0 10px;
+      color: var(--detail-muted);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    .detail-title {
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(21px, 2.4vw, 28px);
+      font-weight: 500;
+      line-height: 1.8;
+      letter-spacing: 0.05em;
+      margin: 0 0 24px;
+    }
+
+    .detail-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    .detail-tags span {
+      display: inline-block;
+      border: 1px solid var(--detail-border);
+      padding: 6px 12px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--detail-muted);
+    }
+
+    /* =========================================
+       ご利用目的
+    ========================================== */
+
+    .detail-rental {
+      border-top: 1px solid var(--detail-border);
+      padding-top: 26px;
+    }
+
+    .detail-section-title {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      margin: 0 0 18px;
+    }
+
+    .detail-purpose-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .detail-purpose-button {
+      font-family: inherit;
+      display: block;
+      width: 100%;
+      padding: 15px 16px;
+      border: 1px solid var(--detail-border);
+      background: transparent;
+      color: var(--detail-text);
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .detail-purpose-button:hover {
+      border-color: var(--detail-brown);
+    }
+
+    .detail-purpose-button.is-active {
+      background: var(--detail-brown);
+      color: #fff;
+      border-color: var(--detail-brown);
+    }
+
+    /* =========================================
+       料金
+    ========================================== */
+
+    .detail-price-panel {
+      margin-top: 22px;
+      padding: 25px 20px;
+      background: #f0ece6;
+    }
+
+    .detail-price-label {
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      margin: 0 0 12px;
+    }
+
+    .detail-price-value {
+      font-family: "Cormorant Garamond",
+        "Noto Serif JP", serif;
+      font-size: clamp(30px, 4vw, 40px);
+      line-height: 1.3;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .detail-price-value small {
+      font-family: "Noto Serif JP", serif;
+      font-size: 12px;
+      font-weight: 400;
+      margin-left: 5px;
+    }
+
+    .detail-price-note {
+      margin: 14px 0 0;
+      font-size: 12px;
+      line-height: 2;
+      color: var(--detail-brown);
+    }
+
+    /* 注意事項 */
+
+    .detail-notes {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--detail-border);
+    }
+
+    .detail-notes p {
+      font-size: 12px;
+      line-height: 2;
+      color: var(--detail-muted);
+      margin: 0 0 8px;
+    }
+
+    /* お問い合わせ */
+
+    .detail-contact {
+      padding-top: 28px;
+    }
+
+    .detail-contact-text {
+      font-size: 12px;
+      line-height: 2;
+      color: var(--detail-muted);
+      margin-bottom: 18px;
+    }
+
+    .detail-contact-button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 55px;
+      background: var(--detail-brown);
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      padding: 12px;
+      transition: opacity 0.2s ease;
+    }
+
+    .detail-contact-button:hover {
+      opacity: 0.82;
+      color: #fff;
+    }
+
+    /* 下部リンク */
+
+    .detail-back {
+      text-align: center;
+      padding: 65px 0 90px;
+    }
+
+    .detail-back a {
+      color: var(--detail-brown);
+      text-decoration: none;
+      border-bottom: 1px solid var(--detail-brown);
+      padding-bottom: 7px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+    }
+
+    /* =========================================
+       スマートフォン対応
+    ========================================== */
+
+    @media screen and (max-width: 767px) {
+
+      .detail-page main {
+        padding-top: 80px;
+      }
+
+      .detail-container {
+        width: 92%;
+      }
+
+      .detail-breadcrumb {
+        padding: 20px 0 24px;
+        font-size: 11px;
+      }
+
+      .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 34px;
+      }
+
+      .detail-thumbnails {
+        gap: 7px;
+      }
+
+      .detail-number {
+        font-size: 12px;
+      }
+
+      .detail-title {
+        font-size: 21px;
+        margin-bottom: 18px;
+      }
+
+      .detail-tags {
+        margin-bottom: 25px;
+      }
+
+      .detail-price-panel {
+        padding: 22px 17px;
+      }
+
+      .detail-back {
+        padding: 45px 0 110px;
+      }
+
+    }
+
+
+/* ========================================
+   商品No.コピーボタン
+   LINE相談ボタンとデザインを区別
+======================================== */
+
+.detail-page .detail-copy-button {
+  background: transparent;
+  color: #79654f;
+  border: 1px solid #b59a68 !important;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.detail-page .detail-copy-button:hover {
+  background: #f0ece6;
+  color: #79654f;
+  opacity: 1;
+}
+
+
+
+  </style>
+
+</head>
+
+<body class="detail-page">
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <header class="header is-scrolled" id="header">
+
+    <div class="header__inner">
+
+      <a
+        href="index.html"
+        class="header__logo"
+        aria-label="TSUMUGI ホームへ"
+      >
+        <div class="header__logo-text-custom">
+          <strong>TSUMUGI</strong>
+          <small>紬</small>
+        </div>
+      </a>
+
+      <nav
+        class="header__nav"
+        aria-label="メインナビゲーション"
+      >
+
+        <ul class="header__nav-list">
+
+          <li>
+            <a href="index.html#about">
+              TSUMUGIについて
+            </a>
+          </li>
+
+          <li>
+            <a href="furisode.html">
+              振袖を探す
+            </a>
+          </li>
+
+          <li>
+            <a href="flow.html">
+              ご利用の流れ
+            </a>
+          </li>
+
+          <li>
+            <a href="index.html#photo-plan">
+              撮影プラン
+            </a>
+          </li>
+
+          <li>
+            <a href="faq.html">
+              FAQ
+            </a>
+          </li>
+
+          <li>
+            <a href="contact.html">
+              お問い合わせ
+            </a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+      <a href="contact.html" class="header__line-button">
+        ご相談はこちら
+      </a>
+
+      <button
+        class="menu-button"
+        id="menuButton"
+        type="button"
+        aria-label="メニューを開く"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- スマホメニュー -->
+
+  <div class="mobile-menu" id="mobileMenu">
+
+    <nav aria-label="スマホメニュー">
+
+      <ul class="mobile-menu__list">
+
+        <li>
+          <a href="index.html">
+            ホーム
+          </a>
+        </li>
+
+        <li>
+          <a href="furisode.html">
+            振袖を探す
+          </a>
+        </li>
+
+        <li>
+          <a href="flow.html">
+            ご利用の流れ
+          </a>
+        </li>
+
+        <li>
+          <a href="index.html#photo-plan">
+            撮影プラン
+          </a>
+        </li>
+
+        <li>
+          <a href="faq.html">
+            FAQ
+          </a>
+        </li>
+
+        <li>
+          <a href="contact.html">
+            お問い合わせ
+          </a>
+        </li>
+
+      </ul>
+
+      <a
+        href="contact.html"
+        class="mobile-menu__line"
+      >
+        ご相談はこちら
+      </a>
+
+    </nav>
+
+  </div>
+
+  <!-- =====================================================
+       MAIN
+  ====================================================== -->
+
+  <main>
+
+    <div class="detail-container">
+
+      <!-- パンくず -->
+
+      <nav
+        class="detail-breadcrumb"
+        aria-label="現在のページ"
+      >
+        <a href="index.html">HOME</a>
+        &nbsp; / &nbsp;
+        <a href="furisode.html">FURISODE</a>
+        &nbsp; / &nbsp;
+        DETAIL
+      </nav>
+
+      <!-- 読み込み表示 -->
+
+      <div
+        class="detail-status"
+        id="detailStatus"
+        role="status"
+      >
+        振袖の情報を読み込んでいます...
+      </div>
+
+      <!-- 商品詳細本体 -->
+
+      <div
+        class="detail-layout"
+        id="detailLayout"
+        hidden
+      >
+
+        <!-- ================================================
+             左側：写真
+        ================================================= -->
+
+        <div class="detail-gallery">
+
+          <div
+            class="detail-main-image"
+            id="detailMainImage"
+          >
+
+            <span class="detail-image-placeholder">
+              TSUMUGI
+            </span>
+
+          </div>
+
+          <div
+            class="detail-thumbnails"
+            id="detailThumbnails"
+            aria-label="振袖の写真一覧"
+          ></div>
+
+          <p class="detail-image-note">
+            ※写真はイメージです。
+            実際のお色味と異なる場合がございます。
+          </p>
+
+        </div>
+
+        <!-- ================================================
+             右側：商品情報
+        ================================================= -->
+
+        <div class="detail-information">
+
+          <p class="detail-eyebrow">
+            FURISODE COLLECTION
+          </p>
+
+          <p
+            class="detail-number"
+            id="detailNumber"
+          ></p>
+
+          <h1
+            class="detail-title"
+            id="detailTitle"
+          ></h1>
+
+          <div
+            class="detail-tags"
+            id="detailTags"
+          ></div>
+
+          <!-- ご利用目的 -->
+
+          <div class="detail-rental">
+
+            <h2 class="detail-section-title">
+              ご利用目的をお選びください
+            </h2>
+
+            <div
+              class="detail-purpose-buttons"
+              id="detailPurposeButtons"
+            >
+
+              <button
+                type="button"
+                class="detail-purpose-button is-active"
+                data-detail-purpose="ceremony"
+                aria-pressed="true"
+              >
+                成人式のみ
+              </button>
+
+              <button
+                type="button"
+                class="detail-purpose-button"
+                data-detail-purpose="photo"
+                aria-pressed="false"
+              >
+                前撮りのみ
+              </button>
+
+              <button
+                type="button"
+                class="detail-purpose-button"
+                data-detail-purpose="both"
+                aria-pressed="false"
+              >
+                成人式＋前撮り
+              </button>
+
+            </div>
+
+            <!-- 料金表示 -->
+
+            <div class="detail-price-panel">
+
+              <p
+                class="detail-price-label"
+                id="detailPriceLabel"
+              >
+                成人式レンタル
+              </p>
+
+              <p class="detail-price-value">
+                <span id="detailPrice">
+                  -
+                </span>
+                <small>税込</small>
+              </p>
+
+              <p
+                class="detail-price-note"
+                id="detailPriceNote"
+              ></p>
+
+            </div>
+
+          </div>
+
+          <!-- 注意事項 -->
+
+          <div class="detail-notes">
+
+            <p>
+              ※ご予約状況によっては、
+              ご希望の振袖をご用意できない場合がございます。
+            </p>
+
+            <p>
+              ※着付け・ヘアメイク・撮影料金は
+              衣装レンタル料金に含まれておりません。
+            </p>
+
+            <p>
+              ※送料等の詳細は、お申し込み前に
+              ご案内いたします。
+            </p>
+
+          </div>
+
+          <!-- お問い合わせ -->
+
+          <div class="detail-contact">
+
+
+<!-- 商品番号コピー -->
+
+<button
+  type="button"
+  id="copyProductNumber"
+class="detail-contact-button detail-copy-button"
+  style="width:100%; border:0; cursor:pointer; margin-bottom:12px;"
+>
+  商品No.をコピーする
+</button>
+
+
+  
+<p class="detail-contact-text">
+  こちらの振袖をご希望のお客様は、
+  商品No.をコピーのうえ、
+  公式LINEよりお問い合わせください。<br>
+  ご希望の利用日・用途をお伺いし、
+  在庫状況を確認したうえでご案内いたします。
+</p>
+
+<a
+  href="https://lin.ee/T0WYZUQ"
+  class="detail-contact-button"
+  id="detailContactButton"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  この振袖についてLINEで相談する
+</a>
+
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- 一覧へ戻る -->
+
+      <div class="detail-back">
+
+        <a href="furisode.html">
+          ← 振袖一覧に戻る
+        </a>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer class="footer">
+
+    <div class="footer__inner">
+
+      <div class="footer__top">
+
+        <div>
+
+          <a href="index.html" class="footer__logo">
+
+            <div class="footer__logo-text">
+
+              <strong>TSUMUGI</strong>
+
+              <small>
+                振袖レンタルコンシェルジュ 紬
+              </small>
+
+            </div>
+
+          </a>
+
+          <p class="footer__brand-text">
+            一生に一度の大切な日を、<br>
+            あなたらしい一着とともに。
+          </p>
+
+          <p class="footer__area">
+            CHIBA / SOTOBO
+          </p>
+
+        </div>
+
+        <div class="footer__navigation">
+
+          <div>
+
+            <p class="footer__menu-title">
+              MENU
+            </p>
+
+            <ul class="footer__menu">
+
+              <li>
+                <a href="index.html">HOME</a>
+              </li>
+
+              <li>
+                <a href="furisode.html">
+                  振袖を探す
+                </a>
+              </li>
+
+              <li>
+                <a href="flow.html">
+                  ご利用の流れ
+                </a>
+              </li>
+
+            </ul>
+
+          </div>
+
+          <div>
+
+            <p class="footer__menu-title">
+              GUIDE
+            </p>
+
+            <ul class="footer__menu">
+
+              <li>
+                <a href="index.html#photo-plan">
+                  撮影プラン
+                </a>
+              </li>
+
+              <li>
+                <a href="faq.html">
+                  よくある質問
+                </a>
+              </li>
+
+              <li>
+                <a href="contact.html">
+                  お問い合わせ
+                </a>
+              </li>
+
+            </ul>
+
+          </div>
+
+          <div>
+
+            <p class="footer__menu-title">
+              POLICY
+            </p>
+
+            <ul class="footer__menu">
+
+              <li>
+                <a href="terms.html">利用規約</a>
+              </li>
+
+              <li>
+                <a href="privacy.html">
+                  プライバシーポリシー
+                </a>
+              </li>
+
+              <li>
+                <a href="tokusho.html">
+                  特定商取引法に基づく表記
+                </a>
+              </li>
+
+              <li>
+                <a href="cancel.html">
+                  キャンセルポリシー
+                </a>
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+
+        <p class="footer__copyright">
+          © TSUMUGI. All Rights Reserved.
+        </p>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- =====================================================
+       既存の共通JavaScript
+       画像ファイル一覧のimageMapもここで読み込む
+  ====================================================== -->
+
+  <script src="js/script.js"></script>
+
+  <!-- =====================================================
+       商品詳細専用JavaScript
+  ====================================================== -->
+
+  <script>
+
+    'use strict';
+
+    (async function initializeFurisodeDetail() {
+
+      const params = new URLSearchParams(
+        window.location.search
+      );
+
+      const productId = params.get('id');
+
+      const status = document.getElementById(
+        'detailStatus'
+      );
+
+      const layout = document.getElementById(
+        'detailLayout'
+      );
+
+      const numberElement = document.getElementById(
+        'detailNumber'
+      );
+
+      const titleElement = document.getElementById(
+        'detailTitle'
+      );
+
+      const tagsElement = document.getElementById(
+        'detailTags'
+      );
+
+      const priceLabel = document.getElementById(
+        'detailPriceLabel'
+      );
+
+      const priceElement = document.getElementById(
+        'detailPrice'
+      );
+
+      const priceNote = document.getElementById(
+        'detailPriceNote'
+      );
+
+      const mainImage = document.getElementById(
+        'detailMainImage'
+      );
+
+      const thumbnails = document.getElementById(
+        'detailThumbnails'
+      );
+
+      const purposeButtons = document.querySelectorAll(
+        '[data-detail-purpose]'
+      );
+
+      // 最初に表示するご利用目的
+      const validPurposes = [
+        'ceremony',
+        'photo',
+        'both'
+      ];
+
+      const requestedPurpose = params.get('purpose');
+
+      let selectedPurpose =
+        validPurposes.includes(requestedPurpose)
+          ? requestedPurpose
+          : 'ceremony';
+
+      let currentProduct = null;
+
+      const formatPrice = (value) => {
+
+        const amount = Number(value);
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+          return 'お問い合わせください';
+        }
+
+        return amount.toLocaleString('ja-JP') + '円';
+
+      };
+
+      // 値が配列でも文字列でも対応する
+      const toArray = (value) => {
+
+        if (!value) {
+          return [];
+        }
+
+        if (Array.isArray(value)) {
+          return value.map(String).filter(Boolean);
+        }
+
+        return String(value)
+          .split(',')
+          .map(item => item.trim())
+          .filter(Boolean);
+
+      };
+
+      // =====================================
+      // 商品情報の表示
+      // =====================================
+
+      const renderProductInformation = (product) => {
+
+        numberElement.textContent =
+          'No. ' + String(product.id);
+
+        titleElement.textContent =
+          product.name || '振袖';
+
+        document.title =
+          (product.name || '振袖') +
+          ' | TSUMUGI 紬';
+
+        tagsElement.innerHTML = '';
+
+        const tagValues = [
+          ...toArray(product.color),
+          ...toArray(product.style),
+          ...toArray(product.personalColor)
+            .filter(value => value !== '要確認')
+        ];
+
+        // 同じタグは1回だけ表示
+        const uniqueTags = [...new Set(tagValues)];
+
+        uniqueTags.forEach((value) => {
+
+          const span = document.createElement('span');
+
+          span.textContent = value;
+
+          tagsElement.appendChild(span);
+
+        });
+
+      };
+
+      // =====================================
+      // 料金表示切り替え
+      // =====================================
+
+      const renderPrice = () => {
+
+        if (!currentProduct) {
+          return;
+        }
+
+        const isPhotoOnly =
+          selectedPurpose === 'photo';
+
+        const amount = isPhotoOnly
+          ? currentProduct.offSeasonPrice
+          : currentProduct.price;
+
+        const labels = {
+          ceremony: '成人式レンタル',
+          photo: '前撮り専用レンタル',
+          both: '成人式＋前撮り'
+        };
+
+        priceLabel.textContent =
+          labels[selectedPurpose];
+
+        priceElement.textContent =
+          formatPrice(amount);
+
+        // 選択内容に合わせた注意書き
+        if (selectedPurpose === 'both') {
+
+          priceNote.textContent =
+            '前撮り用の衣装レンタル料金が含まれています。' +
+            '着付け・ヘアメイク・撮影料金は別途となります。';
+
+        } else if (selectedPurpose === 'photo') {
+
+          priceNote.textContent =
+            '前撮りのみの料金・ご利用条件は' +
+            'お申し込み前にご確認ください。';
+
+        } else {
+
+          priceNote.textContent =
+            '成人式当日の衣装レンタル料金です。';
+
+        }
+
+        // ボタンの状態を統一
+        purposeButtons.forEach((button) => {
+
+          const isActive =
+            button.dataset.detailPurpose ===
+            selectedPurpose;
+
+          button.classList.toggle(
+            'is-active',
+            isActive
+          );
+
+          button.setAttribute(
+            'aria-pressed',
+            String(isActive)
+          );
+
+        });
+
+      };
+
+      purposeButtons.forEach((button) => {
+
+        button.addEventListener('click', () => {
+
+          selectedPurpose =
+            button.dataset.detailPurpose;
+
+          renderPrice();
+
+        });
+
+      });
+
+      // =====================================
+      // 複数写真の取得
+      // =====================================
+
+      const getProductImages = (id) => {
+
+        const key = String(id);
+
+        // 既存script.jsの画像登録をそのまま使用
+        if (
+          typeof imageMap !== 'undefined' &&
+          Array.isArray(imageMap[key]) &&
+          imageMap[key].length > 0
+        ) {
+          return [...imageMap[key]];
+        }
+
+        // 画像登録が見つからない場合の予備
+        return [
+          'images/furisode/' + key + '.JPG'
+        ];
+
+      };
+
+      // =====================================
+      // 写真ギャラリー
+      // =====================================
+
+
+/* ==========================================
+   商品詳細：振袖画像の明るさ調整
+   振袖一覧と同じ数値・優先順位
+========================================== */
+
+const getDetailBrightness = (id) => {
+
+  const key = String(id);
+
+  // 商品No.別の個別調整
+  const individualBrightness = {
+    '2206': 1.28,
+    '2193': 1.07,
+    '2211': 1.10,
+    '2205': 1.20,
+    '2221': 1.20,
+    '2219': 1.12,
+    '2168': 1.15,
+    '2133': 1.10,
+    '2126': 1.18,
+    '1942': 1.10,
+    '2009': 1.11,
+    '1832': 1.09,
+    '1826': 1.09,
+    '2123': 1.20,
+    '2121': 1.04
+  };
+
+  if (Object.prototype.hasOwnProperty.call(
+    individualBrightness, key
+  )) {
+    return individualBrightness[key];
+  }
+
+  // 追加で明るくする商品
+  const extraLightIds = [
+    '2219', '2221', '2216', '2213', '2210',
+    '2209', '2203', '2198', '2195', '2194',
+    '2185', '2182', '2181', '2168', '2126',
+    '2123', '2116', '2109', '2018', '2001',
+    '1997', '1964', '1891'
+  ];
+
+  // 少し暗くする商品
+  const extraDarkIds = [
+    '2193', '2008', '1990'
+  ];
+
+  // 明るさ1.05の商品
+  const brightnessHigh = [
+    '2225', '2219', '2216', '2213', 
+    '2211', '2185', '2109', '2008', '1990'
+  ];
+
+
+  
+  // 明るさ1.15の商品
+  const brightnessSoft = [
+    '2242', '2240', '2236', 
+    '2228', '2227', '2222', '2221',
+    '2208', '2206', '2207', '2205',
+    '2204', '2201', '2200', '2193',
+    '2187', '2126', '2114', '2019',
+    '2016', '2012', '2010', '1985',
+    '1936', '1932', '1929', '1849',
+    '1830', '1781', '1780'
+  ];
+
+  if (extraLightIds.includes(key)) {
+    return 1.13;
+  }
+
+  if (extraDarkIds.includes(key)) {
+    return 0.98;
+  }
+
+  if (brightnessHigh.includes(key)) {
+    return 1.05;
+  }
+
+  if (brightnessSoft.includes(key)) {
+    return 1.15;
+  }
+
+  // 調整指定のない商品は元の明るさ
+  return 1;
+
+};
+
+
+      const renderGallery = (product) => {
+
+        const images = getProductImages(
+          product.id
+        );
+
+        mainImage.innerHTML = '';
+        thumbnails.innerHTML = '';
+
+        if (images.length === 0) {
+          mainImage.textContent = '画像準備中';
+          return;
+        }
+
+        let activeIndex = 0;
+
+        const mainPhoto = document.createElement('img');
+
+        mainPhoto.alt =
+          product.name || '振袖';
+
+        mainPhoto.loading = 'eager';
+
+
+mainPhoto.style.filter =
+  `brightness(${getDetailBrightness(product.id)})`;
+
+        mainPhoto.onerror = () => {
+          mainPhoto.remove();
+
+          const placeholder = document.createElement('span');
+
+          placeholder.className =
+            'detail-image-placeholder';
+
+          placeholder.textContent = '画像準備中';
+
+          mainImage.replaceChildren(placeholder);
+        };
+
+        mainImage.appendChild(mainPhoto);
+
+        const buttons = [];
+
+        const showImage = (index) => {
+
+          activeIndex = index;
+
+          mainPhoto.src = images[index];
+
+          buttons.forEach((button, i) => {
+
+            const isActive = i === activeIndex;
+
+            button.classList.toggle(
+              'is-active',
+              isActive
+            );
+
+            button.setAttribute(
+              'aria-pressed',
+              String(isActive)
+            );
+
+          });
+
+        };
+
+        images.forEach((src, index) => {
+
+          const button = document.createElement('button');
+
+          button.type = 'button';
+
+          button.className = 'detail-thumbnail';
+
+          button.setAttribute(
+            'aria-label',
+            '写真' + (index + 1) + 'を表示'
+          );
+
+          button.setAttribute(
+            'aria-pressed',
+            'false'
+          );
+
+          const photo = document.createElement('img');
+
+          photo.src = src;
+
+          photo.alt =
+            (product.name || '振袖') +
+            ' 写真' + (index + 1);
+
+          photo.loading = 'lazy';
+
+
+photo.style.filter =
+  `brightness(${getDetailBrightness(product.id)})`;
+
+          // 存在しない写真はサムネイルから除外
+          photo.onerror = () => {
+            button.remove();
+          };
+
+          button.appendChild(photo);
+
+          button.addEventListener('click', () => {
+            showImage(index);
+          });
+
+          thumbnails.appendChild(button);
+
+          buttons.push(button);
+
+        });
+
+        // 写真が1枚ならサムネイルは非表示
+        if (images.length === 1) {
+          thumbnails.hidden = true;
+        } else {
+          thumbnails.hidden = false;
+        }
+
+        showImage(0);
+
+      };
+
+      // =====================================
+      // 商品データを読み込む
+      // =====================================
+
+      if (!productId) {
+
+        status.innerHTML =
+          '商品番号が指定されていません。' +
+          '<br><a href="furisode.html">振袖一覧へ戻る</a>';
+
+        return;
+      }
+
+      try {
+
+        const response = await fetch(
+          'products.json',
+          {
+            cache: 'no-store'
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            '商品データを取得できませんでした'
+          );
+        }
+
+        const data = await response.json();
+
+        const products = Array.isArray(data)
+          ? data
+          : data.products;
+
+        if (!Array.isArray(products)) {
+          throw new Error('商品データ形式が不正です');
+        }
+
+        const product = products.find(
+          item => String(item.id) === String(productId)
+        );
+
+        if (!product) {
+
+          status.innerHTML =
+            '該当する振袖が見つかりませんでした。' +
+            '<br><a href="furisode.html">振袖一覧へ戻る</a>';
+
+          return;
+
+        }
+
+        currentProduct = product;
+
+
+/* 商品番号をコピーする */
+
+const copyButton = document.getElementById(
+  'copyProductNumber'
+);
+
+if (copyButton) {
+
+  copyButton.addEventListener('click', async () => {
+
+    const productNumber = 'No.' + product.id;
+
+    try {
+
+      await navigator.clipboard.writeText(productNumber);
+
+      copyButton.textContent = 'コピーしました ✓';
+
+    } catch (error) {
+
+      copyButton.textContent =
+        'コピーできませんでした';
+
+    }
+
+  });
+
+}
+
+
+        renderProductInformation(product);
+        renderGallery(product);
+        renderPrice();
+
+        status.hidden = true;
+        layout.hidden = false;
+
+      } catch (error) {
+
+        console.error(error);
+
+        status.innerHTML =
+          '振袖情報を読み込めませんでした。' +
+          '<br><a href="furisode.html">振袖一覧へ戻る</a>';
+
+      }
+
+    })();
+
+  </script>
+
+</body>
+</html>

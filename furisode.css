@@ -1,0 +1,1560 @@
+/* ==========================================================
+   TSUMUGI（紬）
+   FURISODE COLLECTION
+
+   振袖一覧ページ専用スタイルシート
+
+   保存場所：
+   css/furisode.css
+
+   対応HTML：
+   furisode.html
+
+   ※ メインの style.css は変更しません
+========================================================== */
+
+
+/* ==========================================================
+   1. 振袖ページ専用カラー
+========================================================== */
+
+:root {
+  --furisode-bg: #faf8f3;
+  --furisode-bg-dark: #f1ebe1;
+
+  --furisode-white: #ffffff;
+
+  --furisode-gold: #b59a68;
+  --furisode-gold-dark: #92784e;
+
+  --furisode-brown: #3d342d;
+  --furisode-text: #6f6258;
+
+  --furisode-border: #e6dfd4;
+}
+
+
+/* ==========================================================
+   2. ページ全体
+
+   メインページとは異なる
+   カタログ専用のレイアウト
+========================================================== */
+
+.furisode-hero,
+.furisode-catalog {
+  width: 100%;
+  color: var(--furisode-brown);
+}
+
+
+/* ==========================================================
+   3. FURISODE HERO
+
+   大きすぎないタイトルエリア
+========================================================== */
+
+.furisode-hero {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 145px 30px 65px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f1e9dc 0%,
+      #faf7f1 52%,
+      #eee4d5 100%
+    );
+}
+
+
+/* 背景の装飾 */
+
+.furisode-hero::before {
+  position: absolute;
+
+  top: -180px;
+  right: -80px;
+
+  width: 430px;
+  height: 430px;
+
+  border: 1px solid rgba(181, 154, 104, 0.17);
+
+  border-radius: 50%;
+
+  content: "";
+
+  pointer-events: none;
+}
+
+
+.furisode-hero::after {
+  position: absolute;
+
+  right: 14%;
+  bottom: -160px;
+
+  width: 290px;
+  height: 290px;
+
+  border: 1px solid rgba(181, 154, 104, 0.12);
+
+  border-radius: 50%;
+
+  content: "";
+
+  pointer-events: none;
+}
+
+
+/* HERO内側 */
+
+.furisode-hero__inner {
+  position: relative;
+
+  z-index: 1;
+
+  width: min(100%, 1200px);
+
+  margin: 0 auto;
+}
+
+
+/* 英字タイトル */
+
+.furisode-hero .section-eyebrow {
+  margin: 0 0 12px;
+
+  color: var(--furisode-gold-dark);
+
+  font-family: var(--font-english);
+
+  font-size: 1.3rem;
+
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.3em;
+}
+
+
+/* 日本語タイトル */
+
+.furisode-hero h1 {
+  margin: 0;
+
+  color: var(--furisode-brown);
+
+  font-size: clamp(3rem, 4vw, 4.8rem);
+
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.12em;
+}
+
+
+/* 説明文 */
+
+.furisode-hero h1 + p {
+  margin: 18px 0 0;
+
+  color: var(--furisode-text);
+
+  font-size: 1.35rem;
+
+  line-height: 2;
+
+  letter-spacing: 0.05em;
+}
+
+
+/* ==========================================================
+   4. カタログ全体
+========================================================== */
+
+.furisode-catalog {
+  padding: 65px 30px 120px;
+
+  background: var(--furisode-white);
+}
+
+
+/* カタログ内側 */
+
+.furisode-catalog__inner {
+  display: grid;
+
+  grid-template-columns:
+    220px
+    minmax(0, 1fr);
+
+  gap: 55px;
+
+  width: min(100%, 1280px);
+
+  margin: 0 auto;
+
+  align-items: start;
+}
+
+
+/* ==========================================================
+   5. 検索フィルター全体
+========================================================== */
+
+.furisode-filter {
+  position: sticky;
+
+  top: 105px;
+
+  align-self: start;
+
+max-height: calc(100vh - 125px);
+overflow-y: auto;
+
+
+  padding: 24px 18px;
+
+  border: 1px solid var(--furisode-border);
+
+  background: var(--furisode-bg);
+}
+
+
+/* ==========================================================
+   6. 検索カテゴリー
+========================================================== */
+
+.filter-section {
+  margin: 0 0 22px;
+
+  padding: 0 0 22px;
+
+  border-bottom: 1px solid var(--furisode-border);
+}
+
+
+.filter-section:last-of-type {
+  margin-bottom: 18px;
+}
+
+
+/* COLOR / PRICE / PERSONAL COLOR / STYLE */
+
+.filter-title {
+  margin: 0 0 13px;
+
+  color: var(--furisode-gold-dark);
+
+  font-family: var(--font-english);
+
+  font-size: 1.1rem;
+
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.22em;
+}
+
+
+/* ==========================================================
+   7. 検索ボタンの並び
+========================================================== */
+
+.filter-buttons {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+
+/* ==========================================================
+   8. 検索ボタン
+
+   TOPページより小さく表示
+========================================================== */
+
+.filter-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 31px;
+
+  margin: 0;
+
+  padding: 6px 10px;
+
+  border: 1px solid #ded5c8;
+
+  border-radius: 100px;
+
+  background: #fff;
+
+  color: #62584f;
+
+  font-family: var(--font-japanese);
+
+  font-size: 1.05rem;
+
+  font-weight: 400;
+
+  line-height: 1.3;
+
+  letter-spacing: 0.02em;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+/* マウスを乗せたとき */
+
+.filter-button:hover {
+  border-color: var(--furisode-gold);
+
+  color: var(--furisode-gold-dark);
+
+  transform: translateY(-1px);
+}
+
+
+/* 選択中 */
+
+.filter-button.is-active {
+  border-color: var(--furisode-gold-dark);
+
+  background: var(--furisode-gold-dark);
+
+  color: #fff;
+}
+
+
+/* キーボード操作 */
+
+.filter-button:focus-visible {
+  outline: 2px solid var(--furisode-gold);
+
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   9. 条件クリア
+========================================================== */
+
+.filter-reset {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  min-height: 40px;
+
+  padding: 9px 12px;
+
+  border: 1px solid var(--furisode-gold);
+
+  background: transparent;
+
+  color: var(--furisode-gold-dark);
+
+  font-family: var(--font-japanese);
+
+  font-size: 1.1rem;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.05em;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+
+.filter-reset:hover {
+  background: var(--furisode-gold);
+
+  color: #fff;
+}
+
+
+/* ==========================================================
+   10. 商品一覧エリア
+========================================================== */
+
+.furisode-results {
+  min-width: 0;
+}
+
+
+/* ==========================================================
+   11. 商品一覧ヘッダー
+========================================================== */
+
+.furisode-results__header {
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  min-height: 44px;
+
+  margin: 0 0 28px;
+
+  padding: 0 0 15px;
+
+  border-bottom: 1px solid var(--furisode-border);
+}
+
+
+/* 商品件数 */
+
+#productCount {
+  margin: 0;
+
+  color: #877d73;
+
+  font-family: var(--font-japanese);
+
+  font-size: 1.2rem;
+
+  line-height: 1.6;
+
+  letter-spacing: 0.06em;
+}
+
+
+/* ==========================================================
+   12. 商品グリッド
+
+   PCは3列
+========================================================== */
+
+.furisode-product-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 45px 22px;
+
+  width: 100%;
+}
+
+
+/* ==========================================================
+   13. 商品カード
+========================================================== */
+
+.furisode-card {
+  min-width: 0;
+}
+
+
+/* 商品リンク */
+
+.furisode-card__link {
+  display: block;
+
+  color: inherit;
+
+  text-decoration: none;
+}
+
+
+/* ==========================================================
+   14. 商品画像
+========================================================== */
+
+.furisode-card__image {
+  position: relative;
+
+  overflow: hidden;
+
+  width: 100%;
+
+  aspect-ratio: 3 / 4;
+
+  background: #f3efe8;
+}
+
+
+/* 画像 */
+
+.furisode-card__image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.6s ease;
+}
+
+
+/* ホバー */
+
+.furisode-card__link:hover
+.furisode-card__image img {
+  transform: scale(1.035);
+}
+
+
+/* 画像がない場合 */
+
+.furisode-card__no-image {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  color: #aaa196;
+
+  font-family: var(--font-english);
+
+  font-size: 1.1rem;
+
+  letter-spacing: 0.12em;
+}
+
+
+/* ==========================================================
+   15. 商品情報
+========================================================== */
+
+.furisode-card__content {
+  padding: 16px 2px 0;
+}
+
+
+/* 商品番号 */
+
+.furisode-card__number {
+  margin: 0 0 7px;
+
+  color: var(--furisode-gold);
+
+  font-family: var(--font-english);
+
+  font-size: 1.05rem;
+
+  line-height: 1.4;
+
+  letter-spacing: 0.14em;
+}
+
+
+/* 商品名 */
+
+.furisode-card__title {
+  margin: 0;
+
+  color: var(--furisode-brown);
+
+  font-size: 1.4rem;
+
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  letter-spacing: 0.04em;
+}
+
+
+/* ==========================================================
+   16. 商品タグ
+========================================================== */
+
+.furisode-card__tags {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+  margin: 11px 0 0;
+}
+
+
+.furisode-card__tags span {
+  display: inline-block;
+
+  padding: 4px 7px;
+
+  background: #f5f1eb;
+
+  color: #756b61;
+
+  font-size: 0.95rem;
+
+  line-height: 1.4;
+
+  letter-spacing: 0.02em;
+}
+
+
+/* ==========================================================
+   17. 商品価格
+========================================================== */
+
+.furisode-card__price {
+  margin: 13px 0 0;
+
+  color: #453b34;
+
+  font-family: var(--font-japanese);
+
+  font-size: 1.45rem;
+
+  font-weight: 500;
+
+  line-height: 1.6;
+
+  letter-spacing: 0.03em;
+}
+
+
+/* ==========================================================
+   18. 詳細を見る
+========================================================== */
+
+.furisode-card__more {
+  display: inline-block;
+
+  margin: 10px 0 0;
+
+  padding-bottom: 2px;
+
+  border-bottom: 1px solid transparent;
+
+  color: var(--furisode-gold-dark);
+
+  font-family: var(--font-english);
+
+  font-size: 1.05rem;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.1em;
+
+  transition: border-color 0.25s ease;
+}
+
+
+.furisode-card__link:hover
+.furisode-card__more {
+  border-bottom-color: var(--furisode-gold);
+}
+
+
+/* ==========================================================
+   19. 読み込み中・商品なし・エラー表示
+========================================================== */
+
+.furisode-empty {
+  grid-column: 1 / -1;
+
+  margin: 65px 0;
+
+  color: #877e76;
+
+  font-size: 1.3rem;
+
+  line-height: 2;
+
+  text-align: center;
+}
+
+
+/* ==========================================================
+   20. タブレット
+
+   1050px以下
+========================================================== */
+
+@media screen and (max-width: 1050px) {
+
+  .furisode-catalog__inner {
+    grid-template-columns:
+      190px
+      minmax(0, 1fr);
+
+    gap: 32px;
+  }
+
+
+  .furisode-filter {
+    padding: 22px 16px;
+  }
+
+
+  .furisode-product-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 40px 18px;
+  }
+
+}
+
+
+/* ==========================================================
+   21. スマートフォン
+
+   767px以下
+========================================================== */
+
+@media screen and (max-width: 767px) {
+
+
+  /* ----------------------------------------
+     HERO
+  ---------------------------------------- */
+
+  .furisode-hero {
+    padding:
+      calc(var(--header-height) + 38px)
+      20px
+      42px;
+  }
+
+
+  .furisode-hero::before {
+    top: -90px;
+    right: -100px;
+
+    width: 260px;
+    height: 260px;
+  }
+
+
+  .furisode-hero::after {
+    display: none;
+  }
+
+
+  .furisode-hero .section-eyebrow {
+    margin-bottom: 10px;
+
+    font-size: 1.1rem;
+  }
+
+
+  .furisode-hero h1 {
+    font-size: 3rem;
+
+    line-height: 1.5;
+  }
+
+
+  .furisode-hero h1 + p {
+    margin-top: 15px;
+
+    font-size: 1.25rem;
+
+    line-height: 1.9;
+  }
+
+
+  .furisode-hero h1 + p br {
+    display: none;
+  }
+
+
+  /* ----------------------------------------
+     カタログ
+  ---------------------------------------- */
+
+  .furisode-catalog {
+    padding: 36px 15px 95px;
+  }
+
+
+  .furisode-catalog__inner {
+    display: block;
+  }
+
+
+  /* ----------------------------------------
+     フィルター
+  ---------------------------------------- */
+
+  .furisode-filter {
+    position: static;
+
+    top: auto;
+
+    margin: 0 0 40px;
+
+    padding: 20px 15px;
+
+    background: var(--furisode-bg);
+  }
+
+
+  .filter-section {
+    margin-bottom: 18px;
+
+    padding-bottom: 18px;
+  }
+
+
+  .filter-section:last-of-type {
+    margin-bottom: 18px;
+  }
+
+
+  .filter-title {
+    margin-bottom: 10px;
+
+    font-size: 1rem;
+  }
+
+
+  .filter-buttons {
+    gap: 6px;
+  }
+
+
+  /* 検索ボタン */
+
+  .filter-button {
+    min-height: 29px;
+
+    padding: 5px 9px;
+
+    font-size: 1rem;
+  }
+
+
+  /* クリアボタン */
+
+  .filter-reset {
+    min-height: 37px;
+
+    font-size: 1.05rem;
+  }
+
+
+  /* ----------------------------------------
+     商品件数
+  ---------------------------------------- */
+
+  .furisode-results__header {
+    min-height: 38px;
+
+    margin-bottom: 20px;
+
+    padding-bottom: 12px;
+  }
+
+
+  #productCount {
+    font-size: 1.1rem;
+  }
+
+
+  /* ----------------------------------------
+     商品グリッド
+  ---------------------------------------- */
+
+  .furisode-product-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 32px 11px;
+  }
+
+
+  /* ----------------------------------------
+     商品カード
+  ---------------------------------------- */
+
+  .furisode-card__content {
+    padding: 11px 1px 0;
+  }
+
+
+  .furisode-card__number {
+    margin-bottom: 5px;
+
+    font-size: 0.9rem;
+  }
+
+
+  .furisode-card__title {
+    font-size: 1.15rem;
+
+    line-height: 1.6;
+  }
+
+
+  .furisode-card__tags {
+    gap: 4px;
+
+    margin-top: 8px;
+  }
+
+
+  .furisode-card__tags span {
+    padding: 3px 5px;
+
+    font-size: 0.85rem;
+  }
+
+
+  .furisode-card__price {
+    margin-top: 9px;
+
+    font-size: 1.2rem;
+  }
+
+
+  .furisode-card__more {
+    margin-top: 8px;
+
+    font-size: 0.95rem;
+  }
+
+}
+
+
+/* ==========================================================
+   22. 小さいスマートフォン
+
+   390px以下
+========================================================== */
+
+@media screen and (max-width: 390px) {
+
+  .furisode-product-grid {
+    gap: 28px 8px;
+  }
+
+
+  .filter-button {
+    padding: 5px 8px;
+
+    font-size: 0.95rem;
+  }
+
+
+  .furisode-hero h1 {
+    font-size: 2.7rem;
+  }
+
+}
+
+
+/* ==========================================================
+   23. ホバー非対応端末
+========================================================== */
+
+@media (hover: none) {
+
+  .filter-button:hover {
+    transform: none;
+  }
+
+
+  .furisode-card__link:hover
+  .furisode-card__image img {
+    transform: none;
+  }
+
+}
+
+
+/* ==========================================================
+   24. アニメーション軽減
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .filter-button,
+  .filter-reset,
+  .furisode-card__image img,
+  .furisode-card__more {
+    transition: none;
+  }
+
+}
+
+
+/* ==========================================================
+   TSUMUGI
+   FURISODE CSS COMPLETE
+========================================================== */
+
+/* ==========================================================
+   FURISODE FILTER
+   上品なスクエアデザイン
+========================================================== */
+
+/* 検索エリア全体 */
+
+.furisode-filter {
+  background: #faf8f4;
+
+  border: 1px solid #e5ddd1;
+
+  padding: 30px 22px;
+}
+
+
+/* カテゴリーの区切り */
+
+.filter-section {
+  margin-bottom: 26px;
+  padding-bottom: 26px;
+
+  border-bottom: 1px solid #e9e2d8;
+}
+
+
+/* COLOR / PRICE / STYLE */
+
+.filter-title {
+  color: #9b805a;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  letter-spacing: 0.24em;
+
+  margin-bottom: 16px;
+}
+
+
+/* ボタンの配置 */
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+
+/* 四角い検索ボタン */
+
+.filter-button {
+  appearance: none;
+
+  min-height: 35px;
+
+  padding: 8px 13px;
+
+  margin: 0;
+
+  border: 1px solid #d8c9b3;
+
+  border-radius: 3px;
+
+  background: #fffdfa;
+
+  color: #5c4b3c;
+
+  font-size: 11px;
+
+  font-weight: 400;
+
+  line-height: 1.4;
+
+  letter-spacing: 0.06em;
+
+  box-shadow: none;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+
+/* マウスを乗せたとき */
+
+.filter-button:hover {
+  background: #f2ebe0;
+
+  border-color: #b79b70;
+
+  color: #7f6646;
+
+  transform: translateY(-1px);
+}
+
+
+/* 選択中 */
+
+.filter-button.is-active {
+  background: #a88b61;
+
+  border-color: #a88b61;
+
+  color: #ffffff;
+
+  box-shadow: none;
+}
+
+
+/* 条件クリアボタン */
+
+.filter-reset {
+  border: 1px solid #a88b61;
+
+  border-radius: 3px;
+
+  background: transparent;
+
+  color: #8b704e;
+
+  font-size: 11px;
+
+  letter-spacing: 0.08em;
+
+  padding: 12px;
+}
+
+
+.filter-reset:hover {
+  background: #a88b61;
+
+  color: #ffffff;
+}
+
+
+/* ==========================================================
+   SMARTPHONE
+========================================================== */
+
+@media screen and (max-width: 767px) {
+
+  .furisode-filter {
+    padding: 24px 18px;
+  }
+
+  .filter-buttons {
+    gap: 7px;
+  }
+
+  .filter-button {
+    min-height: 33px;
+
+    padding: 7px 11px;
+
+    font-size: 10px;
+
+    border-radius: 2px;
+  }
+
+}
+
+/* ========================================
+   振袖カード 料金デザイン
+======================================== */
+
+.furisode-card__prices {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(150, 125, 95, 0.2);
+}
+
+/* 成人式料金 */
+.furisode-card__prices .furisode-card__price {
+  margin: 0;
+  color: #80643f;
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+}
+
+.furisode-card__prices .furisode-card__price strong {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* 税込表記 */
+.furisode-card__prices .furisode-card__price span {
+  font-size: 10px;
+  color: #999;
+  font-weight: 400;
+}
+
+/* オフシーズン料金 */
+.furisode-card__prices .furisode-card__price--offseason {
+  margin-top: 10px;
+  color: #888;
+  font-size: 11px;
+}
+
+.furisode-card__prices .furisode-card__price--offseason strong {
+  font-size: 16px;
+  color: #777;
+}
+
+/* スマホ表示 */
+@media screen and (max-width: 768px) {
+
+  .furisode-card__prices {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+
+  .furisode-card__prices .furisode-card__price strong {
+    font-size: 19px;
+  }
+
+  .furisode-card__prices .furisode-card__price--offseason strong {
+    font-size: 15px;
+  }
+
+}
+
+/* ========================================
+   固定LINEボタン
+   振袖一覧ページ専用
+======================================== */
+
+.furisode-page .fixed-line-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 190px;
+  height: 190px;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  border-radius: 50%;
+
+  text-align: center;
+}
+
+/* LINEの文字 */
+.furisode-page .fixed-line-button__icon {
+  display: block;
+
+  width: auto;
+  height: auto;
+
+  margin: 0 0 10px;
+  padding: 0;
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  white-space: nowrap;
+}
+
+/* 文章全体 */
+.furisode-page .fixed-line-button__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  text-align: center;
+}
+
+/* 振袖選びのご相談 */
+.furisode-page .fixed-line-button__text small {
+  display: block;
+
+  font-size: 11px;
+  line-height: 1.6;
+
+  white-space: nowrap;
+}
+
+/* LINEで無料相談 */
+.furisode-page .fixed-line-button__text strong {
+  display: block;
+
+  margin-top: 5px;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  white-space: nowrap;
+}
+
+/* ========================================
+   固定LINEボタン 最終調整
+======================================== */
+
+.furisode-page .fixed-line-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0;
+
+  text-align: center;
+}
+
+/* 単独のLINE文字を非表示 */
+.furisode-page .fixed-line-button__icon {
+  display: none;
+}
+
+/* 文章を中央にまとめる */
+.furisode-page .fixed-line-button__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  gap: 8px;
+}
+
+/* 上の小さな文章 */
+.furisode-page .fixed-line-button__text small {
+  margin: 0;
+
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* メインの文章 */
+.furisode-page .fixed-line-button__text strong {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* ==================================
+   振袖画像の個別調整
+================================== */
+
+/* 暗い画像を少し明るくする */
+
+/* 余白が多い画像を拡大する */
+.furisode-card--zoom .furisode-card__image img {
+  transform: scale(1.15);
+}
+
+/* 2295番の画像を少し縮小する */
+.furisode-card--small .furisode-card__image img {
+  transform: none;
+}
+
+/* ホバー時も調整したサイズを維持 */
+.furisode-card--zoom .furisode-card__link:hover
+.furisode-card__image img {
+  transform: scale(1.19);
+}
+
+/* 明るすぎる9商品を暗くする */
+.furisode-card__image img.brightness-high {
+  filter: brightness(1.05);
+}
+
+/* 31商品を少し明るくする */
+.furisode-card__image img.brightness-soft {
+  filter: brightness(1.15);
+}
+
+/* ==================================
+   振袖画像の追加微調整
+================================== */
+
+/* 現在より少し明るくする */
+.furisode-card__image img.brightness-extra-light {
+  filter: brightness(1.13);
+}
+
+/* 現在より少し暗くする */
+.furisode-card__image img.brightness-extra-dark {
+  filter: brightness(0.98);
+}
+
+/* 最終調整：少しだけ明るくする */
+.furisode-card__image img.brightness-final-light {
+  filter: brightness(1.05);
+}
+/* No.2206専用の明るさ調整 */
+.furisode-card__image img.brightness-2206 {
+  filter: brightness(1.28);
+}
+
+/* No.2193専用の明るさ調整 */
+.furisode-card__image img.brightness-2193 {
+  filter: brightness(1.07);
+}
+
+/* No.2211専用の明るさ調整 */
+.furisode-card__image img.brightness-2211 {
+  filter: brightness(1.10);
+}
+
+/* No.2205専用の明るさ調整 */
+.furisode-card__image img.brightness-2205 {
+  filter: brightness(1.20);
+}
+
+/* No.2221専用の明るさ調整 */
+.furisode-card__image img.brightness-2221 {
+  filter: brightness(1.20);
+}
+
+/* No.2219専用の明るさ調整 */
+.furisode-card__image img.brightness-2219 {
+  filter: brightness(1.20);
+}
+
+/* No.2168専用の明るさ調整 */
+.furisode-card__image img.brightness-2168 {
+  filter: brightness(1.15);
+}
+
+/* No.2133専用の明るさ調整 */
+.furisode-card__image img.brightness-2133 {
+  filter: brightness(1.10);
+}
+
+/* No.2126専用の明るさ調整 */
+.furisode-card__image img.brightness-2126 {
+  filter: brightness(1.18);
+}
+
+/* No.1942専用の明るさ調整 */
+.furisode-card__image img.brightness-1942 {
+  filter: brightness(1.10);
+}
+
+/* No.2009専用の明るさ調整 */
+.furisode-card__image img.brightness-2009 {
+  filter: brightness(1.11);
+}
+
+/* No.1832専用の明るさ調整 */
+.furisode-card__image img.brightness-1832 {
+  filter: brightness(1.09);
+}
+
+/* No.1826専用の明るさ調整 */
+.furisode-card__image img.brightness-1826 {
+  filter: brightness(1.09);
+}
+
+/* No.2123専用の明るさ調整 */
+.furisode-card__image img.brightness-2123 {
+  filter: brightness(1.20);
+}
+
+/* No.2121専用の明るさ調整 */
+.furisode-card__image img.brightness-2121 {
+  filter: brightness(1.04);
+}
+
+
+/* ==========================================================
+   ご利用目的（RENTAL PURPOSE）
+   既存フィルターのデザインを維持
+========================================================== */
+
+.furisode-page .filter-section--purpose {
+  padding-bottom: 22px;
+}
+
+.furisode-page .filter-purpose__description {
+  margin: 0 0 14px;
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+}
+
+.furisode-page .filter-buttons--purpose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.furisode-page .filter-purpose-button {
+  font-family: inherit;
+  line-height: 1.5;
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.furisode-page .filter-purpose-button.is-active {
+  background-color: #86745f;
+  border-color: #86745f;
+  color: #fff;
+}
+
+.furisode-page .filter-purpose__note {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.8;
+  opacity: 0.7;
+}
+
+.furisode-page .furisode-card__photo-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #86745f;
+}
+
+
+/* ========================================
+   No.2277・No.2116
+   商品一覧の画像サイズ調整
+======================================== */
+
+.furisode-card[data-product-id="2277"] .furisode-card__image img,
+.furisode-card[data-product-id="2116"] .furisode-card__image img {
+  transform: scale(1.15);
+}
+
+/* ホバー時も拡大サイズを維持 */
+.furisode-card[data-product-id="2277"] .furisode-card__link:hover .furisode-card__image img,
+.furisode-card[data-product-id="2116"] .furisode-card__link:hover .furisode-card__image img {
+  transform: scale(1.19);
+}
