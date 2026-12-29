@@ -689,25 +689,10 @@ const loadPopularProducts = async () => {
 
     }
 
-
-    const popularProducts =
-      products
-        .filter((product) => {
-
-          return (
-            product.popular === true ||
-            product.recommended === true
-          );
-
-        })
-        .slice(0, 6);
-
-
-    const displayProducts =
-      popularProducts.length > 0
-        ? popularProducts
-        : products.slice(0, 6);
-
+/* 商品No.が大きい振袖から6着表示 */
+const displayProducts = [...products]
+  .sort((a, b) => Number(b.id) - Number(a.id))
+  .slice(0, 6);
 
     if (displayProducts.length === 0) {
 
@@ -721,6 +706,12 @@ const loadPopularProducts = async () => {
 
 
     popularProductGrid.innerHTML = '';
+
+
+/* 商品No.が大きい順に並べる */
+displayProducts.sort((a, b) => {
+  return Number(b.id) - Number(a.id);
+});
 
 
     displayProducts.forEach(
